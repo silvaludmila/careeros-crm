@@ -1113,10 +1113,19 @@
             <input id="fLocalidade" placeholder="Brasil / Rio de Janeiro - RJ" />
           </div>
           <div class="field">
-            <label for="fPlataforma">Plataforma</label>
-            <input id="fPlataforma" placeholder="Gupy, Inhire, LinkedIn Jobs..." />
+            <label for="fPlataforma">Plataforma / ATS</label>
+            <input id="fPlataforma" placeholder="Gupy, Greenhouse, Lever, LinkedIn..." />
           </div>
-          <div class="field full">
+          <div class="field">
+            <label for="fCanal">Canal da Candidatura</label>
+            <select id="fCanal">
+              <option value="Fria">Fria (botão / ATS)</option>
+              <option value="Indicação">Indicação (referral)</option>
+              <option value="Abordagem">Abordagem (networking)</option>
+              <option value="Inbound">Inbound (recrutador abordou)</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="fUrl">Link da Vaga</label>
             <input id="fUrl" type="url" placeholder="https://..." />
           </div>
@@ -1500,6 +1509,7 @@
             ${escapeHtml(salary.text)}
           </span>
           ${job.glassdoor_nota ? `<span class="badge badge-star" title="Nota Glassdoor">★ ${escapeHtml(job.glassdoor_nota)}</span>` : ''}
+          ${job.canal && job.canal !== 'Fria' ? `<span class="badge" style="background:rgba(56,189,248,0.13);border-color:rgba(56,189,248,0.32);color:#7dd3fc;" title="Canal da candidatura">${escapeHtml(job.canal)}</span>` : ''}
           ${job.modelo ? `<span class="badge">${escapeHtml(job.modelo)}</span>` : ''}
           <span class="badge badge-personas" title="Personas contatadas no LinkedIn">
             <span class="persona-dots">${dotsHtml}</span>
@@ -1623,6 +1633,7 @@
       document.getElementById('fRegime').value = job?.regime || 'CLT';
       document.getElementById('fLocalidade').value = job?.localidade || 'Brasil';
       document.getElementById('fPlataforma').value = job?.plataforma || '';
+      document.getElementById('fCanal').value = job?.canal || 'Fria';
       document.getElementById('fUrl').value = job?.url_vaga || '';
       document.getElementById('fGdEntidade').value = job?.glassdoor_entidade || '';
       document.getElementById('fGdNota').value = job?.glassdoor_nota ?? '';
@@ -1760,6 +1771,7 @@
         regime: document.getElementById('fRegime').value,
         localidade: document.getElementById('fLocalidade').value.trim(),
         plataforma: document.getElementById('fPlataforma').value.trim(),
+        canal: document.getElementById('fCanal').value,
         url_vaga: document.getElementById('fUrl').value.trim(),
         glassdoor_entidade: document.getElementById('fGdEntidade').value.trim(),
         glassdoor_nota: notaRaw ? Number(notaRaw) : null,
